@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safety &amp; Security 趋势总览 · v2.1（2026-12）</title>
+<title>Safety &amp; Security 趋势总览 · v2.2（2026-12）</title>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e4e1d8;--accent:#b4441f;--fact:#2f6b3a;--est:#8a6a12;--spec:#7a3b8f;--hyp:#1f5f8f;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a19f97;--line:#2e2d2a;--accent:#e07a50;--fact:#7fc48a;--est:#e0b84f;--spec:#c995dc;--hyp:#7fb6e0;--card:#1c1c1a}}
@@ -176,14 +176,14 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <h2 id="fraud">4. 线三：Fraud &amp; Bot</h2>
 <div class="grid">
 <div><b>+124%</b><small>恶意 bot 流量年增长（DataDome）</small></div>
-<div><b>8×+</b><small>2026 上半年针对登录页的 AI bot 活动（DataDome）</small></div>
+<div><b>8.4×</b><small>2026-06 对比 1 月，客户站点登录页的 AI bot 月请求量（DataDome，含可能的合法流量）</small></div>
 <div><b>17%</b><small>确认欺诈中篡改证件的占比，2024 年为 5%（Sumsub）</small></div>
 <div><b>12%</b><small>能暂停 AI agent 访问的企业比例（Sumsub）</small></div>
 </div>
-<p class="sub">均为<span class="tag e">待核</span>厂商数据，只看方向<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。</p>
+<p class="sub">数字已与厂商原文核对（JACK-19，2026-12-17），但仅代表各自客户或受访样本，只看方向<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。</p>
 <ul>
-<li><strong>AI agent 流量成为灰色地带：</strong>agent 伪装增长，访问路径与卡测、ATO、薅羊毛重合；53% 的企业发现或怀疑过与 agent 有关的欺诈<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。<span class="tag e">待核</span></li>
-<li><span class="tag f">事实</span><strong>诈骗园区进入基础设施打击阶段：</strong>2026-04 美国 Scam Center Strike Force 起诉缅甸园区经营者；多国联合行动；2026-12-16 美国制裁老挝电信运营商<sup><a href="#r26">26</a></sup>。</li>
+<li><strong>AI agent 流量成为灰色地带：</strong>agent 伪装增长，访问路径与卡测、ATO、薅羊毛重合；53% 的受访企业发现或怀疑过与 agent 有关的欺诈<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。<span class="tag f">事实</span>（限厂商样本）</li>
+<li><span class="tag f">事实</span><strong>诈骗园区进入基础设施打击阶段：</strong>2025-10-14 美方就太子集团案约 127,271 BTC（当时已由美国政府控制，起诉时估值约 150 亿美元）提起民事没收诉讼，截至 2026-12-17 公开材料未见最终没收判决，不能写成“已没收”；2026-04-23 Scam Center Strike Force 起诉缅甸园区经营者，跨机构累计限制加密资产超过 7 亿美元；2026-12-15 OFAC 制裁老挝电信运营商（含为园区提供美国 IP 代理）<sup><a href="#r26">26</a></sup>。深度版：<a href="https://liugongxun5-collab.github.io/safety-trends-fraud-bot-2026/">safety-trends-fraud-bot-2026</a>。</li>
 <li><strong>Roblox 生态：</strong>钓鱼页实时索要 2FA；以假外挂、假扩展投递窃密木马，窃取 <code>.ROBLOSECURITY</code> cookie 后重放登录；开发者被“外包/招聘”诱饵骗走整个游戏和 group<sup><a href="#r27">27</a><a href="#r28">28</a><a href="#r32">32</a></sup>。</li>
 <li><span class="tag s">推测</span>和其他线的交叉：bot 账号批量上传资产并刷排名（第 5 节）；已验证年龄账号的转售（第 3 节）。</li>
 </ul>
@@ -247,7 +247,8 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <li><strong>Age：</strong>加州 AB 1043 的法定年龄段和总检察长规则（意见征询截至 2027-01-08）；第五巡回法院对 SB 2420 的实体裁决；Ofcom 对系统级信号的立场；EUDI 钱包落地进度。</li>
 <li><strong>资产：</strong>用受控实验验证嵌入面 B（元数据注入能否影响主流 agent 的插入决策），注意只用自建测试资产；对比 Fortnite UEFN、Minecraft Marketplace 的资产治理。</li>
 <li><strong>模型安全（已由 JACK-17 深度版核结，2026-12-17）：</strong>EU AI Act 2026/1744、Google 32%、Semantic Kernel CVE、NCMEC 口径均已用原文核实，见第 2 节；Anthropic 9 月报告（约 34 小时、逾 2,100 组 Azure AD 令牌、逾 40 个租户，同一疑似 ShinyHunters 关联个案）与 NIST CAISI 红队赛（13 个受测模型各至少被劫持一次，限竞赛场景）原文已核对。<span class="tag e">仍待核</span>Hugging Face 全平台年度恶意模型总数；目前只有 ModelShield 预印本的有范围扫描（224,164 个模型中新检出 105 个）<sup><a href="#r64">64</a></sup>。深度版：<a href="https://liugongxun5-collab.github.io/safety-model-safety-2026/">safety-model-safety-2026</a>。</li>
-<li><strong>其余待核：</strong>Roblox MDL 与和解数据；Ofcom 罚单汇总；太子集团查扣金额。</li>
+<li><strong>Fraud 与 bot（已由 JACK-19 深度版核结，2026-12-17）：</strong>太子集团案为约 127,271 BTC 的民事没收诉讼，尚无最终判决；老挝电信商制裁日期更正为 2026-12-15；Strike Force 起诉日期为 2026-04-23；DataDome、Sumsub 数字与原文一致（限厂商样本）；欧盟 PSR 已于 2026-12-15 经议会二读通过、16 日签署，待《官方公报》刊登；澳大利亚 SPF 指定即时通信、搜索和社交媒体，游戏附属聊天为明列排除示例。深度版：<a href="https://liugongxun5-collab.github.io/safety-trends-fraud-bot-2026/">safety-trends-fraud-bot-2026</a>。</li>
+<li><strong>其余待核：</strong>Roblox MDL 与和解数据；Ofcom 罚单汇总。</li>
 </ul>
 
 <h2 id="refs">8. 来源</h2>
@@ -277,7 +278,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <li id="r23"><a href="https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect">Davis Polk — COPPA enforcement</a></li>
 <li id="r24"><a href="https://about.roblox.com/newsroom/2025/08/open-sourcing-roblox-sentinel-preemptive-risk-detection">Roblox — Open-sourcing Sentinel</a></li>
 <li id="r25"><a href="https://about.roblox.com/newsroom/2026/08/roblox-open-source-safety-models-roost">Roblox — Open-source safety models (ROOST)</a></li>
-<li id="r26"><a href="https://securityonline.info/fbi-dubai-china-pig-butchering-scam-crackdown-2026/">Daily CyberSecurity — pig-butchering crackdown</a>; <a href="https://technewsreel.com/gadgets/us-sanctions-laos-telecom-charges-chinese-national-in-myanmar-scam-crackdown">TechNewsReel — Laos telecom sanctions</a></li>
+<li id="r26"><a href="https://www.justice.gov/opa/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged">DOJ — Prince Group indictment &amp; forfeiture (2025-10-14)</a>; <a href="https://www.justice.gov/opa/pr/scam-center-strike-force-takes-major-actions-against-southeast-asian-scam-centers-targeting">DOJ — Scam Center Strike Force (2026-04-23)</a>; <a href="https://home.treasury.gov/news/press-releases/sb0711">US Treasury OFAC — Laos telecom sanctions (2026-12-15)</a>; <a href="https://securityonline.info/fbi-dubai-china-pig-butchering-scam-crackdown-2026/">Daily CyberSecurity — pig-butchering crackdown</a></li>
 <li id="r27"><a href="https://tech.yahoo.com/cybersecurity/articles/parents-beware-roblox-scammers-stealing-222500314.html">Yahoo Tech — Roblox phishing</a>; <a href="https://money.com/fake-roblox-giveaway-scam/">Money.com</a></li>
 <li id="r28"><a href="https://www.bitdefender.com/en-us/blog/labs/fake-xeno-roblox-discord-executor">Bitdefender — Fake Xeno Roblox cheats</a></li>
 <li id="r29"><a href="https://devforum.roblox.com/t/important-roblox-scammingbackdooring-group-2take1-needs-to-be-stopped/4285454?page=2">Roblox DevForum — Backdooring group thread (2026-01)</a></li>
@@ -318,7 +319,7 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <li id="r64"><a href="https://www.anthropic.com/threat-intelligence-report-september-2026">Anthropic — Threat intelligence report (2026-09)</a>; <a href="https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition">NIST CAISI — agent red-teaming competition</a>; <a href="https://arxiv.org/html/2611.08745v1">ModelShield preprint</a></li>
 </ol>
 
-<footer>v2.1 · 2026-12-17（模型安全线按 JACK-17 核结更新）· 证据标注：事实 / 待核 / 假设 / 推测。厂商数据仅代表趋势方向。本报告不构成法律意见，也不包含任何非公开信息。</footer>
+<footer>v2.2 · 2026-12-17（模型安全线按 JACK-17、fraud 与 bot 线按 JACK-19 核结更新）· 证据标注：事实 / 待核 / 假设 / 推测。厂商数据仅代表趋势方向。本报告不构成法律意见，也不包含任何非公开信息。</footer>
 </main>
 </body>
 </html>
