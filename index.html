@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safety &amp; Security 趋势总览 · v2（2026-12）</title>
+<title>Safety &amp; Security 趋势总览 · v2.1（2026-12）</title>
 <style>
 :root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e4e1d8;--accent:#b4441f;--fact:#2f6b3a;--est:#8a6a12;--spec:#7a3b8f;--hyp:#1f5f8f;--card:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a19f97;--line:#2e2d2a;--accent:#e07a50;--fact:#7fc48a;--est:#e0b84f;--spec:#c995dc;--hyp:#7fb6e0;--card:#1c1c1a}}
@@ -81,12 +81,12 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <h2 id="model">2. 线一：语言模型 / AI 安全</h2>
 <h3>2.1 生成滥用与内容安全</h3>
 <ul>
-<li><span class="tag f">事实</span>NCMEC 称 2025 年收到超过 40 万条与生成式 AI 有关的 CyberTipline 报告<sup><a href="#r16">16</a></sup>。2026 年 1 月 Grok 性化深度伪造事件后，欧盟委员会于 2026-01-26 依据 DSA 对 X 的 Grok 立案，Ofcom 和爱尔兰也启动调查，马来西亚和印尼曾短暂封禁<sup><a href="#r15">15</a><a href="#r16">16</a></sup>。</li>
-<li><span class="tag f">事实</span>美国 Take It Down Act 的平台义务于 2026 年 5 月生效：收到通知后 48 小时内下架 NCII（含 AI 生成）<sup><a href="#r16">16</a></sup>。<span class="tag e">待核</span>据报道 EU 在 AI Act 修订中新增了对 nudification/CSAM 生成系统的禁止条款，同时把高风险义务推迟到 2027-12<sup><a href="#r14">14</a><a href="#r16">16</a></sup>。</li>
+<li><span class="tag f">事实</span>NCMEC 称 2025 年收到超过 40 万条与生成式 AI 有关的 CyberTipline 举报；另有约 150 万条的较宽口径，差额主要是约 110 万条缺少可供处置信息的 Amazon 举报<sup><a href="#r60">60</a></sup>。2026 年 1 月 Grok 性化深度伪造事件后，欧盟委员会于 2026-01-26 依据 DSA 对 X 的 Grok 立案，Ofcom 和爱尔兰也启动调查，马来西亚和印尼曾短暂封禁<sup><a href="#r15">15</a><a href="#r16">16</a></sup>。</li>
+<li><span class="tag f">事实</span>美国 Take It Down Act 的平台义务于 2026-05-19 起由 FTC 执法：受规管平台自收到有效请求起 48 小时内下架 NCII（含 AI 生成）<sup><a href="#r59">59</a></sup>。<span class="tag f">事实</span>EU AI Act 修订 Regulation (EU) 2026/1744 于 2026-07-24 刊登《官方公报》、07-27 生效：新增 nudifier/CSAM 生成系统禁令，自 2026-12-02 适用；Annex III 高风险义务推迟到 2027-12-02，Annex I 到 2028-08-02<sup><a href="#r58">58</a></sup>。英国 Crime and Policing Act 2026 第 99 条已于 2026-06-29 生效，第 72 条仍待生效<sup><a href="#r61">61</a></sup>。</li>
 </ul>
 <h3>2.2 模型层攻防：从“说”到“做”</h3>
 <ul>
-<li><span class="tag f">事实</span><strong>提示注入</strong>是 OWASP LLM01，至今没有完美的缓解办法<sup><a href="#r14">14</a></sup>。<span class="tag e">待核</span>有二手来源引用 Google 数据：2025-11 到 2026-02，恶意间接注入内容增长 32%；Semantic Kernel 的 CVE 可以从单条 prompt 打到宿主机 eval()<sup><a href="#r14">14</a></sup>。</li>
+<li><span class="tag f">事实</span><strong>提示注入</strong>是 OWASP LLM01，至今没有完美的缓解办法<sup><a href="#r14">14</a></sup>。<span class="tag f">事实</span>Google 普查：两期 Common Crawl 快照之间，恶意类间接提示注入的检出量<strong>相对</strong>增长 32%（无绝对数，不覆盖社交媒体）<sup><a href="#r62">62</a></sup>。Microsoft 披露 Semantic Kernel 两个 CVE：CVE-2026-26030 在特定 Python 配置下可由 prompt 触达 <code>eval()</code> 实现远程代码执行；CVE-2026-25592 是独立的 .NET 任意文件写入漏洞<sup><a href="#r63">63</a></sup>。</li>
 <li><span class="tag f">事实</span><strong>恶意权重：</strong>Rapid7（2026-07）披露 Hugging Face 上的恶意 .pth 文件在 <code>torch.load()</code> 时执行 shell<sup><a href="#r17">17</a></sup>；SafePickle 的样本里 727 个 pickle 文件有 79 个是恶意的，并指出平台扫描器误报和漏报都很严重<sup><a href="#r18">18</a></sup>。</li>
 <li><span class="tag f">事实</span><strong>Agent skill 和依赖投毒：</strong>CSA 研究笔记引用 Koi Security 的发现，ClawHub agent skill 注册表里有 341 个恶意 skill<sup><a href="#r19">19</a></sup>。<strong>Slopsquatting：</strong>攻击者抢注 AI 编程助手“幻觉”出来的包名，例如 npm 包 <code>react-codeshift</code>（Aikido 于 2026-01 标记），据报道它借 AI 生成的 skill 文件传播到 237 个真实仓库<sup><a href="#r36">36</a><a href="#r37">37</a></sup>。有研究发现 43% 的幻觉包名在重复提示时每次都会出现，说明这些名字可以预测，攻击者能提前抢注<sup><a href="#r37">37</a></sup>。</li>
 <li><span class="tag f">事实</span><strong>“知识注入”：</strong>CSO Online（2026-05）报道 PromptMink 行动，攻击者把诱饵包的文档写得足以让 agent 信服，再搭配恶意依赖<sup><a href="#r38">38</a></sup>。</li>
@@ -246,7 +246,8 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <li><strong>拆分：</strong>四条线各拆一个子 issue 做深度版。</li>
 <li><strong>Age：</strong>加州 AB 1043 的法定年龄段和总检察长规则（意见征询截至 2027-01-08）；第五巡回法院对 SB 2420 的实体裁决；Ofcom 对系统级信号的立场；EUDI 钱包落地进度。</li>
 <li><strong>资产：</strong>用受控实验验证嵌入面 B（元数据注入能否影响主流 agent 的插入决策），注意只用自建测试资产；对比 Fortnite UEFN、Minecraft Marketplace 的资产治理。</li>
-<li><strong>其余待核：</strong>EU AI Act 修订条文；Roblox MDL 与和解数据；Ofcom 罚单汇总；太子集团查扣金额。</li>
+<li><strong>模型安全（已由 JACK-17 深度版核结，2026-12-17）：</strong>EU AI Act 2026/1744、Google 32%、Semantic Kernel CVE、NCMEC 口径均已用原文核实，见第 2 节；Anthropic 9 月报告（约 34 小时、逾 2,100 组 Azure AD 令牌、逾 40 个租户，同一疑似 ShinyHunters 关联个案）与 NIST CAISI 红队赛（13 个受测模型各至少被劫持一次，限竞赛场景）原文已核对。<span class="tag e">仍待核</span>Hugging Face 全平台年度恶意模型总数；目前只有 ModelShield 预印本的有范围扫描（224,164 个模型中新检出 105 个）<sup><a href="#r64">64</a></sup>。深度版：<a href="https://liugongxun5-collab.github.io/safety-model-safety-2026/">safety-model-safety-2026</a>。</li>
+<li><strong>其余待核：</strong>Roblox MDL 与和解数据；Ofcom 罚单汇总；太子集团查扣金额。</li>
 </ul>
 
 <h2 id="refs">8. 来源</h2>
@@ -308,9 +309,16 @@ footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 <li id="r55"><a href="https://greenlitbooks.com/field-notes/should-you-still-use-roblox-studio-mcp">Should you still use Roblox's open-source Studio MCP server?</a>; <a href="https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/roblox-mcp">Roblox MCP: built-in server and 3D assets</a></li>
 <li id="r56"><a href="https://www.sentinelone.com/vulnerability-database/cve-2026-10200/">SentinelOne — CVE-2026-10200 (Assimp glTF)</a></li>
 <li id="r57"><a href="https://zerodayinitiative.com/advisories/ZDI-23-032">ZDI-23-032 — 3D Builder glTF RCE</a></li>
+<li id="r58"><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf">EUR-Lex — Regulation (EU) 2026/1744 (OJ, 2026-07-24)</a></li>
+<li id="r59"><a href="https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act">FTC — Complying with the TAKE IT DOWN Act</a></li>
+<li id="r60"><a href="https://ncmec.org/theissues/generative-ai">NCMEC — Generative AI</a>; <a href="https://www.grassley.senate.gov/imo/media/doc/ncmec_to_grassley_-_cybertipline_data.pdf#page=15">NCMEC letter to Sen. Grassley — CyberTipline data</a></li>
+<li id="r61"><a href="https://www.legislation.gov.uk/ukpga/2026/20/section/72">legislation.gov.uk — Crime and Policing Act 2026 s.72</a>; <a href="https://www.legislation.gov.uk/uksi/2026/689/pdfs/uksi_20260689_en.pdf">SI 2026/689 commencement (s.99)</a></li>
+<li id="r62"><a href="https://blog.google/security/prompt-injections-web/">Google — Prompt injections on the web</a></li>
+<li id="r63"><a href="https://www.microsoft.com/en-us/security/blog/2026/05/07/prompts-become-shells-rce-vulnerabilities-ai-agent-frameworks/">Microsoft Security — When prompts become shells (2026-05-07)</a>; <a href="https://github.com/advisories/GHSA-2ww3-72rp-wpp4">GHSA — CVE-2026-25592</a></li>
+<li id="r64"><a href="https://www.anthropic.com/threat-intelligence-report-september-2026">Anthropic — Threat intelligence report (2026-09)</a>; <a href="https://www.nist.gov/blogs/caissi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition">NIST CAISI — agent red-teaming competition</a>; <a href="https://arxiv.org/html/2611.08745v1">ModelShield preprint</a></li>
 </ol>
 
-<footer>v2 · 2026-12-17 · 证据标注：事实 / 待核 / 假设 / 推测。厂商数据仅代表趋势方向。本报告不构成法律意见，也不包含任何非公开信息。</footer>
+<footer>v2.1 · 2026-12-17（模型安全线按 JACK-17 核结更新）· 证据标注：事实 / 待核 / 假设 / 推测。厂商数据仅代表趋势方向。本报告不构成法律意见，也不包含任何非公开信息。</footer>
 </main>
 </body>
 </html>
