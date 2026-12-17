@@ -1,4 +1,4 @@
-# Safety & Security 趋势总览 · 首轮报告（2026-12）
+# Safety & Security 趋势总览 · v2（2026-12）
 
 四条线：模型安全、Age Assurance、Fraud & Bot、UGC 资产安全（Roblox 资产投毒）。
 

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safety &amp; Security 趋势总览 · 首轮报告（2026-12）</title>
+<title>Safety &amp; Security 趋势总览 · v2（2026-12）</title>
 <style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e4e1d8;--accent:#b4441f;--fact:#2f6b3a;--est:#8a6a12;--spec:#7a3b8f;--card:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a19f97;--line:#2e2d2a;--accent:#e07a50;--fact:#7fc48a;--est:#e0b84f;--spec:#c995dc;--card:#1c1c1a}}
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a65;--line:#e4e1d8;--accent:#b4441f;--fact:#2f6b3a;--est:#8a6a12;--spec:#7a3b8f;--hyp:#1f5f8f;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a19f97;--line:#2e2d2a;--accent:#e07a50;--fact:#7fc48a;--est:#e0b84f;--spec:#c995dc;--hyp:#7fb6e0;--card:#1c1c1a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",system-ui,sans-serif}
-main{max-width:920px;margin:0 auto;padding:48px 22px 96px}
+main{max-width:940px;margin:0 auto;padding:48px 22px 96px}
 header h1{font-size:2rem;line-height:1.3;margin:0 0 8px}
 .sub{color:var(--muted);margin:0 0 24px}
 h2{font-size:1.45rem;margin:56px 0 12px;padding-top:12px;border-top:2px solid var(--fg)}
@@ -18,209 +18,299 @@ a{color:var(--accent)}
 nav.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
 nav.toc ol{margin:6px 0;padding-left:20px}
 .legend span,.tag{display:inline-block;font-size:.75rem;font-weight:600;border-radius:4px;padding:0 6px;margin-right:4px;border:1px solid currentColor;line-height:1.6;vertical-align:1px}
-.f{color:var(--fact)} .e{color:var(--est)} .s{color:var(--spec)}
+.f{color:var(--fact)} .e{color:var(--est)} .s{color:var(--spec)} .h{color:var(--hyp)}
 .box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 18px;margin:18px 0}
+.box.hyp{border-left-color:var(--hyp)}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:14px 0}
 th,td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
 th{font-weight:600;color:var(--muted)}
-sup a{text-decoration:none;font-size:.75em}
+sup a{text-decoration:none;font-size:.75em;margin-left:1px}
 ol.refs{font-size:.85rem;color:var(--muted);padding-left:26px}
 ol.refs li{margin:3px 0;word-break:break-all}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
 .grid div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .grid b{display:block;font-size:1.5rem;line-height:1.2}
 .grid small{color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0;font-size:.9rem}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
+.flow i{color:var(--muted);font-style:normal}
+.changelog{font-size:.9rem;color:var(--muted)}
 footer{margin-top:64px;color:var(--muted);font-size:.85rem}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1>Safety &amp; Security 趋势总览：研究框架与首轮报告</h1>
-<p class="sub">Project：Safety &amp; Security Trends · Issue JACK-16 · 截至 2026-12-17 · 中文 · 首轮（v1）</p>
-<p class="legend">证据标注：<span class="f">事实</span>一手来源或多家可信来源一致 · <span class="e">待核</span>只有二手/厂商/聚合来源，数字或日期需要回到原始材料核对 · <span class="s">推测</span>本报告的判断和推论</p>
+<h1>Safety &amp; Security 趋势总览</h1>
+<p class="sub">Project：Safety &amp; Security Trends · <strong>v2</strong> · 截至 2026-12-17 · 中文 · <a href="v1.html">查看 v1</a></p>
+<p class="legend">证据标注：<span class="f">事实</span>一手来源或多家可信来源一致 · <span class="e">待核</span>只有二手、厂商或聚合来源 · <span class="h">假设</span>项目方提供的语境或待验证假设，尚无公开证据 · <span class="s">推测</span>本报告的判断</p>
+<p class="changelog"><strong>v2 变更：</strong>① 第 5 节重写，资产投毒的对象明确为 <strong>3D 模型资产</strong>，重点分析 AI 辅助搭建如何放大投毒；② 第 2 节扩充<strong>语言模型安全</strong>（提示注入、恶意权重、agent 执行、slopsquatting），与资产投毒并列成一条独立的线；③ 第 3 节深挖 <strong>Age Assurance</strong>：德州 App Store 法、跟进趋势、系统级年龄信号的机制、主动年龄估计会不会被取代，以及厂商角色怎么变。</p>
 </header>
 
 <div class="box">
-<strong>一句话结论：</strong>2026 年的四条线正在合到一起，汇合点是<strong>“身份与年龄成为平台准入层，AI agent 同时充当攻击者和流量本身”</strong>。对 Roblox 这类面向未成年人的 UGC 平台来说，监管压力集中在<strong>年龄保障</strong>（诉讼加立法），技术风险集中在<strong>UGC 资产/工具链投毒</strong>和<strong>账号接管（ATO）经济</strong>，模型层面的风险正在从“内容生成滥用”转向“agent 执行”。
+<strong>核心判断（v2）</strong>
+<ol style="margin:6px 0 0;padding-left:20px">
+<li><strong>年龄保障：</strong>未来 3–5 年，系统级年龄信号（Apple Declared Age Range、Google Play Age Signals、州法规定的 OS/应用商店信号）会成为原生 App 的<strong>默认第一层</strong>，取代大部分“注册时人人都要做一次”的主动年龄估计。但它<strong>不会完全取代</strong>主动估计，原因有四：覆盖不到网页、PC 和主机；信号多为自报或家长设置，账号和设备共用很普遍；高风险功能要满足“高度有效”的监管标准；平台在诉讼中需要自己的证据。Persona、Incode 这类厂商不会被直接取代，而是从“每个平台的注册关卡”转向三个位置：<strong>信号与凭证的上游供应商</strong>、<strong>高风险功能的 step-up</strong>、<strong>反欺诈和信号伪造检测</strong>。基础年龄估计会商品化，行业会整合。<span class="tag s">推测</span></li>
+<li><strong>3D 资产投毒：</strong>AI 辅助搭建把创作者“选模型”这一步交给了 LLM。信任判断从人眼审查变成检索排名加 agent 自动插入，所以<strong>排名操纵、元数据注入、上架后替换</strong>的收益被放大。治理重心要从“扫描资产本身”扩展到“<strong>agent 侧的检索与插入策略</strong>”。<span class="tag s">推测</span></li>
+<li><strong>语言模型安全：</strong>攻击面已经从“诱导模型说出不该说的话”转向“诱导 agent 去做事”，包括间接提示注入、恶意权重和 skill、幻觉包名抢注（slopsquatting）。和资产投毒相比，两者的攻击对象不同，但在“agent 替人做供应链决策”这一点上<strong>同源</strong>。<span class="tag s">推测</span></li>
+</ol>
 </div>
 
 <nav class="toc"><strong>目录</strong>
 <ol>
-<li><a href="#framework">研究框架（四条线 × 五个维度）</a></li>
-<li><a href="#model">线一：模型安全</a></li>
-<li><a href="#age">线二：Age Assurance</a></li>
+<li><a href="#framework">研究框架</a></li>
+<li><a href="#model">线一：语言模型 / AI 安全</a></li>
+<li><a href="#age">线二：Age Assurance（v2 深挖）</a></li>
 <li><a href="#fraud">线三：Fraud &amp; Bot</a></li>
-<li><a href="#ugc">线四：UGC 资产安全（Roblox 资产投毒）</a></li>
+<li><a href="#ugc">线四：UGC 3D 资产投毒（v2 重写）</a></li>
 <li><a href="#impl">对大型 UGC 平台的启示</a></li>
-<li><a href="#next">下一轮研究计划与待核清单</a></li>
+<li><a href="#next">下一轮计划与待核清单</a></li>
 <li><a href="#refs">来源</a></li>
 </ol></nav>
 
 <h2 id="framework">1. 研究框架</h2>
-<p>每条线都按同样的五个维度追踪，方便以后增量更新、横向比较：</p>
+<p>四条线都按五个维度追踪：<strong>现状/威胁 → 关键玩家/技术 → 法规 → 案例 → 对 UGC 平台的启示</strong>。v2 特别区分了两个容易混淆的“model”：</p>
 <table>
-<tr><th>维度</th><th>问的问题</th><th>主要信源类型</th></tr>
-<tr><td>现状 / 威胁</td><td>攻击面在哪？规模和增速如何？</td><td>安全厂商报告、学术预印本、平台透明度报告</td></tr>
-<tr><td>关键玩家 / 技术</td><td>谁在攻、谁在防？主流检测手段是什么？</td><td>厂商文档、开源项目、开发者社区</td></tr>
-<tr><td>法规动态</td><td>哪些义务已生效、哪些被推迟、哪些在打官司？</td><td>官方公报、监管机构新闻稿、律所 alert</td></tr>
-<tr><td>案例</td><td>近 12 个月有代表性的事件</td><td>一手调查、执法公告、法庭文件</td></tr>
-<tr><td>对 UGC 平台的启示</td><td>对 Roblox 类平台意味着什么，该做什么？</td><td>本报告的综合判断</td></tr>
-</table>
-<table>
-<tr><th>线</th><th>范围</th><th>首轮关注</th></tr>
-<tr><td>① 模型安全</td><td>生成式滥用、内容安全、越狱/提示注入、模型供应链</td><td>NCII/CSAM 生成、间接提示注入、恶意模型权重/agent skill</td></tr>
-<tr><td>② Age Assurance</td><td>年龄估计/验证技术、法规、平台实践</td><td>Roblox 强制年龄检查、16 岁门槛扩散、美国 App Store 法、Ofcom 执法</td></tr>
-<tr><td>③ Fraud &amp; Bot</td><td>账号农场、刷量、诈骗、自动化滥用、检测</td><td>AI agent 流量、深度伪造 KYC 绕过、诈骗园区打击</td></tr>
-<tr><td>④ UGC 资产安全</td><td>资产/插件/工具链投毒、UGC 供应链</td><td>Roblox free model 后门、开发者窃密木马、Script Capabilities 沙箱</td></tr>
+<tr><th>线</th><th>“model” 指什么</th><th>首要风险</th></tr>
+<tr><td>① 语言模型 / AI 安全</td><td>LLM、生成模型、agent</td><td>生成滥用（NCII/CSAM）、提示注入、恶意权重和 skill、agent 越权执行</td></tr>
+<tr><td>② Age Assurance</td><td>—</td><td>年龄估计/验证、系统级年龄信号、监管</td></tr>
+<tr><td>③ Fraud &amp; Bot</td><td>—</td><td>AI agent 流量、ATO、深度伪造 KYC、诈骗产业</td></tr>
+<tr><td>④ UGC 3D 资产投毒</td><td><strong>3D 模型资产</strong>（例如一辆车的 Model，内含网格、贴图、脚本和元数据）</td><td>资产内嵌恶意内容，经 LLM 检索和推荐放大传播</td></tr>
 </table>
 
-<h2 id="model">2. 线一：模型安全</h2>
-<h3>2.1 现状</h3>
+<h2 id="model">2. 线一：语言模型 / AI 安全</h2>
+<h3>2.1 生成滥用与内容安全</h3>
 <ul>
-<li><span class="tag f">事实</span><strong>生成式 NCII/CSAM 已经成为执法焦点。</strong>NCMEC 称 2025 年收到超过 40 万条与生成式 AI 有关的 CyberTipline 报告<sup><a href="#r16">16</a></sup>。2026 年 1 月爆发 Grok 性化深度伪造事件，欧盟委员会于 2026-01-26 依据 DSA 对 X 的 Grok 立案调查，Ofcom 和爱尔兰也启动了调查，马来西亚和印尼曾短暂封禁 Grok<sup><a href="#r15">15</a><a href="#r16">16</a></sup>。</li>
-<li><span class="tag e">待核</span>CCDH 估计 Grok 在 11 天内生成约 2.3 万张 CSAM 图像<sup><a href="#r15">15</a></sup>。</li>
-<li><span class="tag f">事实</span><strong>美国《Take It Down Act》的平台义务已于 2026 年 5 月生效：</strong>收到通知后 48 小时内下架非自愿私密影像（含 AI 生成）<sup><a href="#r16">16</a></sup>。<span class="tag e">待核</span>FTC 已就“nudify”工具向 12 家以上网站发出警告信，具体日期各来源说法不一<sup><a href="#r16">16</a></sup>。</li>
-<li><span class="tag f">事实</span><strong>提示注入是 agent 时代的头号生产风险</strong>，OWASP 把它列为 LLM01，并明确说没有完美的缓解办法<sup><a href="#r14">14</a></sup>。<span class="tag e">待核</span>有二手来源引用 Google 的数据：2025-11 到 2026-02，恶意间接注入内容增长 32%；另有报道称 Semantic Kernel 的 CVE 可以从单条 prompt 打到宿主机 eval()<sup><a href="#r14">14</a></sup>。</li>
-<li><span class="tag f">事实</span><strong>模型和 agent 供应链投毒常态化。</strong>Rapid7（2026-07）披露 Hugging Face 上的恶意 .pth 文件在 torch.load() 时执行 shell 并拉取 ELF；SafePickle 论文的样本里，727 个 pickle 文件有 79 个是恶意的，并指出平台扫描器误报和漏报都很严重<sup><a href="#r17">17</a><a href="#r18">18</a></sup>。CSA 研究笔记（2026-05）引用 Koi Security 的发现：ClawHub agent skill 注册表里有 341 个恶意 skill<sup><a href="#r19">19</a></sup>。</li>
+<li><span class="tag f">事实</span>NCMEC 称 2025 年收到超过 40 万条与生成式 AI 有关的 CyberTipline 报告<sup><a href="#r16">16</a></sup>。2026 年 1 月 Grok 性化深度伪造事件后，欧盟委员会于 2026-01-26 依据 DSA 对 X 的 Grok 立案，Ofcom 和爱尔兰也启动调查，马来西亚和印尼曾短暂封禁<sup><a href="#r15">15</a><a href="#r16">16</a></sup>。</li>
+<li><span class="tag f">事实</span>美国 Take It Down Act 的平台义务于 2026 年 5 月生效：收到通知后 48 小时内下架 NCII（含 AI 生成）<sup><a href="#r16">16</a></sup>。<span class="tag e">待核</span>据报道 EU 在 AI Act 修订中新增了对 nudification/CSAM 生成系统的禁止条款，同时把高风险义务推迟到 2027-12<sup><a href="#r14">14</a><a href="#r16">16</a></sup>。</li>
 </ul>
-<h3>2.2 法规</h3>
+<h3>2.2 模型层攻防：从“说”到“做”</h3>
 <ul>
-<li><span class="tag f">事实</span>EU AI Act 的 GPAI 义务自 2025-08-02 起适用，2025-08-02 前已上市的模型宽限到 2027-08-02；GPAI Code of Practice 是自愿合规路径<sup><a href="#r14">14</a></sup>。</li>
-<li><span class="tag e">待核</span>2026 年的“数字综合法案”（Digital Omnibus）把高风险义务从 2026-08 推迟到 2027-12，同时据报道在 AI Act 中新增了对 nudification / NCII / CSAM 生成系统的禁止条款。各来源日期不一致，需要对照 Official Journal 核实<sup><a href="#r14">14</a><a href="#r16">16</a></sup>。</li>
-<li><span class="tag e">待核</span>美国方向从“不监管”转向部分部署前评测，多家前沿实验室与 NIST 的 AI 安全中心签署了测试协议<sup><a href="#r14">14</a></sup>。各州则通过 deepfake / nudify 立法推进（例如加州 AB 621 于 2026-01-01 生效；xAI 起诉明尼苏达州的 nudify 禁令）<sup><a href="#r16">16</a></sup>。</li>
+<li><span class="tag f">事实</span><strong>提示注入</strong>是 OWASP LLM01，至今没有完美的缓解办法<sup><a href="#r14">14</a></sup>。<span class="tag e">待核</span>有二手来源引用 Google 数据：2025-11 到 2026-02，恶意间接注入内容增长 32%；Semantic Kernel 的 CVE 可以从单条 prompt 打到宿主机 eval()<sup><a href="#r14">14</a></sup>。</li>
+<li><span class="tag f">事实</span><strong>恶意权重：</strong>Rapid7（2026-07）披露 Hugging Face 上的恶意 .pth 文件在 <code>torch.load()</code> 时执行 shell<sup><a href="#r17">17</a></sup>；SafePickle 的样本里 727 个 pickle 文件有 79 个是恶意的，并指出平台扫描器误报和漏报都很严重<sup><a href="#r18">18</a></sup>。</li>
+<li><span class="tag f">事实</span><strong>Agent skill 和依赖投毒：</strong>CSA 研究笔记引用 Koi Security 的发现，ClawHub agent skill 注册表里有 341 个恶意 skill<sup><a href="#r19">19</a></sup>。<strong>Slopsquatting：</strong>攻击者抢注 AI 编程助手“幻觉”出来的包名，例如 npm 包 <code>react-codeshift</code>（Aikido 于 2026-01 标记），据报道它借 AI 生成的 skill 文件传播到 237 个真实仓库<sup><a href="#r36">36</a><a href="#r37">37</a></sup>。有研究发现 43% 的幻觉包名在重复提示时每次都会出现，说明这些名字可以预测，攻击者能提前抢注<sup><a href="#r37">37</a></sup>。</li>
+<li><span class="tag f">事实</span><strong>“知识注入”：</strong>CSO Online（2026-05）报道 PromptMink 行动，攻击者把诱饵包的文档写得足以让 agent 信服，再搭配恶意依赖<sup><a href="#r38">38</a></sup>。</li>
 </ul>
 <h3>2.3 判断</h3>
-<p><span class="tag s">推测</span>模型安全的重心正在从“模型说了什么”（内容安全）转向“模型做了什么”（agent 执行加供应链）。对 UGC 平台来说，最直接的两个落点是：(a) 平台内置的 AI 生成功能（生成 3D/图像/文本资产）会被直接追究 NCII/CSAM 责任，Grok 事件已经证明监管反应是以周计的；(b) 创作者越来越多地用 AI agent 和第三方 skill/插件写游戏脚本，这就把<strong>线四的资产投毒</strong>和<strong>模型供应链投毒</strong>串成了同一条攻击链。</p>
+<p><span class="tag s">推测</span>语言模型安全的主线已经从内容安全转向<strong>agent 执行安全</strong>：agent 读到的任何文本（网页、README、包描述，以及第 5 节讲的<strong>资产标题和描述</strong>）都可能是指令。对 UGC 平台有两个落点：(a) 平台内置的生成功能承担 NCII/CSAM 责任，监管反应以周计；(b) 平台内置的创作 agent 本身就是一个新的高权限执行者，需要按“不可信输入 + 最小权限 + 人工确认”的原则设计。这和第 5 节的资产投毒是<strong>并列的两条线</strong>：一条攻击模型本身，一条攻击模型替人做的选择。</p>
 
-<h2 id="age">3. 线二：Age Assurance</h2>
-<h3>3.1 平台实践：Roblox 是行业样本</h3>
-<ul>
-<li><span class="tag f">事实</span>Roblox 自 2026 年 1 月起在全球把聊天功能与年龄检查绑定：用 Persona 的面部年龄估计（FAE）把用户分进 6 个年龄段（&lt;9、9–12、13–15、16–17、18–20、21+），没完成检查就不能聊天；13 岁以上也可以用政府证件<sup><a href="#r1">1</a><a href="#r2">2</a></sup>。Roblox 称在 18 岁以下人群上的平均绝对误差为 1.4 岁，并称生物特征数据在扫描后立即删除<sup><a href="#r2">2</a></sup>。</li>
-<li><span class="tag e">待核</span><strong>绕过市场已经出现：</strong>有报道称 eBay 上 5 美元左右就能买到“已年龄验证”的账号<sup><a href="#r2">2</a></sup>。内布拉斯加州的诉状称年龄检查多次误分类，把成人分进儿童聊天组，也把未成年人分进成人组<sup><a href="#r2">2</a></sup>。</li>
-<li><span class="tag e">待核</span><strong>诉讼压力：</strong>Roblox 儿童剥削 MDL 的待审案件从 2026 年 1 月初的 85 件增至 12 月 1 日的 203 件；与内华达、阿拉巴马、西弗吉尼亚的和解合计约 3,580 万美元，和解条款要求 2026-05-01 前对全部用户做年龄检查，并在未成年人首次进入私聊时发出提醒<sup><a href="#r2">2</a><a href="#r3">3</a></sup>。</li>
-<li><span class="tag f">事实</span>Roblox 在防御侧开源：2025-08 开源 Sentinel（基于对比学习的早期诱骗风险检测）；2026 年又向 ROOST 贡献了 3 个开源模型，即升级版 Sentinel、PII 分类器和语音安全分类器<sup><a href="#r24">24</a><a href="#r25">25</a></sup>。</li>
-</ul>
-<h3>3.2 法规地图</h3>
+<h2 id="age">3. 线二：Age Assurance（v2 深挖）</h2>
+
+<h3>3.1 德州 App Store Accountability Act（SB 2420）是什么</h3>
 <table>
-<tr><th>辖区</th><th>状态（截至 2026-12）</th><th>可信度</th></tr>
-<tr><td>澳大利亚</td><td>16 岁以下社交媒体账号禁令自 2025-12-10 生效，平台须采取“合理措施”</td><td><span class="tag f">事实</span><sup><a href="#r5">5</a></sup></td></tr>
-<tr><td>扩散</td><td>OECD 观察到已立法的国家都以 16 岁为门槛；印尼（2026-03）、马来西亚（2026-06 起须验证年龄）、土耳其（15 岁）等跟进</td><td><span class="tag e">待核</span><sup><a href="#r6">6</a><a href="#r7">7</a></sup></td></tr>
-<tr><td>英国 OSA</td><td>Ofcom 持续开罚，对象主要是成人站点：据报道 2026 年 12 张罚单合计超过 680 万英镑，单笔最高 135 万英镑；2026-09 对 Pornhub 的年龄检查立案</td><td><span class="tag e">待核</span><sup><a href="#r8">8</a><a href="#r9">9</a></sup></td></tr>
-<tr><td>欧盟 DSA</td><td>第 28 条未成年人保护指南（2025-07）作为合规评估基准；年龄验证 blueprint 是开源参考实现，计划与 2026 年底推出的 EUDI 钱包对接</td><td><span class="tag f">事实</span><sup><a href="#r20">20</a><a href="#r21">21</a></sup></td></tr>
-<tr><td>美国联邦</td><td>修订版 COPPA 规则于 2026-04-22 全面适用（定向广告须另行取得可验证的家长同意）；FTC 2026-02 的政策声明对“仅为年龄验证而收集儿童数据”放宽执法</td><td><span class="tag f">事实</span><sup><a href="#r22">22</a><a href="#r23">23</a></sup></td></tr>
-<tr><td>美国各州 App Store 法</td><td>德州 SB 2420：第五巡回法院 2026-05-28 暂停了初步禁令，法律生效，最高法院 2026-07 拒绝紧急介入。犹他、加州、阿拉巴马、路易斯安那推迟到 2027 年</td><td><span class="tag f">事实</span>（德州）<sup><a href="#r10">10</a><a href="#r11">11</a></sup> / <span class="tag e">待核</span>（其余各州日期）</td></tr>
+<tr><th>主体</th><th>义务</th></tr>
+<tr><td><strong>应用商店（Apple、Google 等）</strong></td><td>账号创建时用“商业上合理的方法”核验每位德州用户的<strong>年龄类别</strong>：child（&lt;13）、younger teenager（13–15）、older teenager（16–17）、adult（18+）。未成年人账号须关联家长账号，<strong>每一次</strong>下载、购买和应用内购买都要取得家长同意；家长撤回同意时要通知开发者。<span class="tag f">事实</span><sup><a href="#r39">39</a><a href="#r40">40</a></sup></td></tr>
+<tr><td><strong>App 开发者（如 Roblox）</strong></td><td>给 App 和应用内购买标注年龄分级；<strong>使用商店提供的年龄类别和同意信息</strong>执行限制；条款或隐私政策有重大变更前通知商店（触发重新取得家长同意）；核验完成后删除从商店获得的个人数据。<span class="tag f">事实</span><sup><a href="#r39">39</a><a href="#r40">40</a></sup></td></tr>
+<tr><td><strong>安全港</strong></td><td>开发者善意依赖商店提供的年龄和同意信息，可以免除年龄核验方面的责任；按行业通行标准善意分级，可以免除分级方面的责任。<span class="tag f">事实</span><sup><a href="#r39">39</a></sup></td></tr>
 </table>
-<h3>3.3 判断</h3>
-<p><span class="tag s">推测</span>(1) <strong>年龄保障正从“合规勾选框”变成“功能准入层”。</strong>聊天、私信、交易、语音都会逐个绑定年龄段。(2) <strong>责任链正在上移到操作系统和应用商店</strong>（德州模式加 EU 钱包），平台以后会更多“消费”年龄信号而不是自己产生；但在 2027 年之前双轨并存，平台需要同时支持自有 FAE、商店信号和钱包凭证。(3) <strong>年龄检查不是责任盾牌：</strong>诉讼焦点会从“有没有检查”转到“检查准不准、能不能被绕过（账号转售）、误分类后的补救”，所以已验证账号的转售检测会成为 fraud 线和 age 线的交叉点。</p>
+<p><strong>生效状态</strong> <span class="tag f">事实</span>：原定 2026-01-01 生效 → 2025-12 地区法院发布初步禁令 → <strong>2026-05-28 第五巡回法院暂停禁令，法律生效</strong> → Apple 称自 2026-06-04 起德州新建账号受该法约束 → 2026-07-06 最高法院拒绝紧急介入（SEAT v. Paxton）→ 2026-08-04 巡回法院就实体问题开庭，宪法争议仍未解决<sup><a href="#r10">10</a><a href="#r41">41</a><a href="#r42">42</a></sup>。</p>
+
+<h3>3.2 这是不是趋势？是，但分成两种模式</h3>
+<table>
+<tr><th>辖区</th><th>模式</th><th>状态</th></tr>
+<tr><td>德州</td><td>商店核验 + 逐次家长同意（严格模式）</td><td>已生效（2026-06）<span class="tag f">事实</span></td></tr>
+<tr><td>犹他、路易斯安那、阿拉巴马</td><td>同属商店问责模式</td><td>据报道阿拉巴马 2027-01-01、犹他 2027-05、路易斯安那 2027-07 生效；犹他修法后只保留私人诉权 <span class="tag e">待核</span><sup><a href="#r11">11</a><a href="#r43">43</a></sup></td></tr>
+<tr><td>加州 AB 1043（Digital Age Assurance Act）</td><td><strong>OS 级信号模式：</strong>操作系统在设置账号时收集出生日期或年龄，向 App 提供年龄段信号；<strong>不要求证件核验</strong>；开发者在下载和启动时请求信号；过失违规每名儿童最高罚 2,500 美元，故意违规 7,500 美元</td><td>2027-01-01 生效 <span class="tag f">事实</span><sup><a href="#r43">43</a><a href="#r44">44</a></sup></td></tr>
+<tr><td>美国联邦 App Store Accountability Act（H.R.3149 / S.1586）</td><td>商店问责，拟优先于州法，由 FTC 执法</td><td>仍在委员会阶段 <span class="tag f">事实</span><sup><a href="#r45">45</a></sup></td></tr>
+<tr><td>国际</td><td>Apple 已就巴西、澳大利亚、新加坡、犹他、路易斯安那的年龄要求发布开发者通知；欧盟走“DSA 指南 + 年龄验证 blueprint + EUDI 钱包”路线</td><td><span class="tag f">事实</span><sup><a href="#r46">46</a><a href="#r20">20</a><a href="#r21">21</a></sup></td></tr>
+</table>
+<p><span class="tag s">推测</span>趋势很明确：<strong>年龄判断在往技术栈的下层移动</strong>（从 App 移到商店、OS 和钱包）。分歧在于移下去之后的强度：德州是“商店核验 + 逐次同意”，加州是“OS 自报信号”，欧盟是“钱包里的可验证凭证”。三种模式会在 2027 年前后并存，平台需要同时对接。</p>
+
+<h3>3.3 系统级年龄信号怎么工作</h3>
+<div class="flow"><span>用户/家长在 OS 或商店账号设置年龄（自报、家长设定或经核验）</span><i>→</i><span>App 调 API 请求年龄段</span><i>→</i><span>系统按共享设置返回<strong>年龄段</strong>，不返回生日</span><i>→</i><span>App 据此开关功能，重大变更时请求家长同意</span></div>
+<table>
+<tr><th></th><th>Apple Declared Age Range</th><th>Google Play Age Signals</th></tr>
+<tr><td>返回什么</td><td>年龄段（德州法定的 &lt;13 / 13–15 / 16–17 / 18+）；<strong>不提供生日</strong> <span class="tag f">事实</span><sup><a href="#r46">46</a><a href="#r47">47</a></sup></td><td>年龄段（默认 0–12 / 13–15 / 16–17 / 18+，可自定义），以及核验状态和监护状态 <span class="tag f">事实</span><sup><a href="#r48">48</a></sup></td></tr>
+<tr><td>谁控制共享</td><td>家长可选“始终 / 先询问 / 从不” <span class="tag f">事实</span><sup><a href="#r47">47</a></sup></td><td>用户或家长授权共享，未共享时字段为空 <span class="tag e">待核</span><sup><a href="#r48">48</a></sup></td></tr>
+<tr><td>配套能力</td><td>PermissionKit 的 Significant Change API（重大变更时取得家长同意）</td><td>建议与 Play Integrity 联用防伪造；官方文档称 2026-12-11 起对全球所有用户返回结果 <span class="tag f">事实</span><sup><a href="#r48">48</a></sup></td></tr>
+<tr><td>设计特点</td><td>年龄段跨越有延迟（例如生日当天之前仍返回“12 岁及以下”）<span class="tag f">事实</span><sup><a href="#r47">47</a></sup></td><td>beta API，版本迭代快</td></tr>
+</table>
+<p><strong>结构性局限</strong> <span class="tag f">事实</span>：系统级信号只覆盖原生 App，<strong>到不了网页端</strong><sup><a href="#r49">49</a></sup>；多数信号的源头是自报或家长设定，有分析认为它可能达不到“高度有效”的监管标准<sup><a href="#r49">49</a><a href="#r50">50</a></sup>。</p>
+
+<h3>3.4 核心问题：Age Signal 会不会取代主动年龄估计？</h3>
+<p><strong>判断：部分取代，最终形成分层分工，不会全面替代。</strong><span class="tag s">推测</span></p>
+<table>
+<tr><th>会取代的部分（依据）</th><th>不会取代的部分（依据）</th></tr>
+<tr><td>
+<ul>
+<li><strong>法律上的推力：</strong>德州、加州等法律直接让开发者“使用商店/OS 信号”，并给出善意依赖的安全港<span class="tag f">事实</span>。平台没有理由在每个功能前都重复做一次扫描。</li>
+<li><strong>成本和转化：</strong>主动估计有流失和隐私成本，系统信号零摩擦。</li>
+<li><strong>覆盖：</strong>Google 2026-12 起全球返回结果，Apple API 已上线<span class="tag f">事实</span>。原生 App 的低、中风险功能（基础内容分级、默认设置）会迁移到信号上。</li>
+</ul>
+</td><td>
+<ul>
+<li><strong>信号质量：</strong>源头多为自报或家长设置；孩子用家长的设备、用成人账号很常见；德州和加州的强度也不一致<span class="tag f">事实</span>。</li>
+<li><strong>覆盖缺口：</strong>网页、PC、主机、跨平台账号拿不到 OS 信号<span class="tag f">事实</span>。Roblox 这类全平台产品必须有自己的方案。</li>
+<li><strong>高风险功能：</strong>与陌生人聊天、语音、交易、成人内容需要更强的保证（Ofcom 的“高度有效”标准、诉讼和解条款）。</li>
+<li><strong>责任：</strong>Roblox 的诉讼已经开始质疑年龄检查的准确性和可绕过性，平台需要<strong>自有证据和持续保障</strong>（行为信号、不一致复核）<span class="tag e">待核</span><sup><a href="#r2">2</a></sup>。</li>
+</ul>
+</td></tr>
+</table>
+<p><strong>未来形态（3–5 年）</strong><span class="tag s">推测</span>：</p>
+<ol>
+<li><strong>第一层 · 系统信号：</strong>默认来源，决定基础体验。</li>
+<li><strong>第二层 · 可复用凭证：</strong>钱包或 passkey 年龄凭证（EUDI、OpenAge AgeKey、Yoti Age Connect），一次核验多处使用<sup><a href="#r51">51</a></sup>。</li>
+<li><strong>第三层 · 主动 step-up：</strong>面部估计或证件，只在高风险功能、信号缺失或信号与行为冲突时触发。</li>
+<li><strong>贯穿 · 持续保障：</strong>行为模型检测“账号年龄 ≠ 实际使用者”，以及已验证账号的转售。</li>
+</ol>
+
+<h3>3.5 Incode、Persona 等厂商的角色变化</h3>
+<table>
+<tr><th>方向</th><th>判断</th><th>依据</th></tr>
+<tr><td>被取代？</td><td><strong>“每个 App 注册时调一次”的入口业务会萎缩</strong>，基础面部估计会商品化、价格下行 <span class="tag s">推测</span></td><td>法律把默认入口交给商店和 OS，安全港鼓励开发者依赖系统信号</td></tr>
+<tr><td>上游供应</td><td>OS、商店和钱包要把“自报”升级为“已核验”，需要核验能力，厂商可能成为平台和政府钱包的 B2B 供应商 <span class="tag s">推测</span></td><td>Google 信号里已经区分“核验状态”<span class="tag f">事实</span><sup><a href="#r48">48</a></sup>；EUDI 钱包需要发证和核验方</td></tr>
+<tr><td>转型：可复用凭证</td><td>从单次检查转向发行可复用的年龄凭证 <span class="tag f">事实</span>（已经在发生）</td><td>Persona、Incode、Veratad 加入 k-ID 的 OpenAge（AgeKey，基于 passkey）；Yoti 推出 Age Connect<sup><a href="#r51">51</a><a href="#r52">52</a></sup></td></tr>
+<tr><td>分工：step-up 与反欺诈</td><td>价值会集中在高风险功能的强核验、深度伪造和注入攻击检测、信号伪造和账号转售检测、合规审计证据 <span class="tag s">推测</span></td><td>深度伪造和篡改证件快速上升（见第 4 节）；系统信号本身也会成为伪造目标</td></tr>
+<tr><td>信任门槛提高</td><td>安全和合规事故会直接决定能不能留在大平台的供应链里 <span class="tag f">事实</span>（案例）</td><td>2026-02 Persona 实例被发现暴露代码，Discord 随后结束部分地区的试用；Yoti 在 2026-03 被西班牙 AEPD 罚款 95 万欧元（Yoti 正在上诉）<sup><a href="#r52">52</a></sup></td></tr>
+</table>
+<p><span class="tag s">推测</span>结论：厂商<strong>不会被整体取代，而是分化</strong>。只做“单次面部估计 API”的厂商被挤压；能成为“凭证发行方 + 强核验 + 反欺诈”的厂商会向基础设施方向走，并伴随整合。对 Roblox 这类平台，合理策略是<strong>多源编排</strong>：优先消费系统信号和凭证，自有或厂商的主动估计只作为 step-up 和争议处理手段，对所有来源统一做信号质量和欺诈评分。</p>
+
+<h3>3.6 Roblox 现状（沿用 v1）</h3>
+<ul>
+<li><span class="tag f">事实</span>2026 年 1 月起全球聊天功能与年龄检查绑定：用 Persona 的面部年龄估计把用户分进 6 个年龄段，13 岁以上也可以用证件；Roblox 称 18 岁以下人群的平均绝对误差为 1.4 岁<sup><a href="#r1">1</a><a href="#r2">2</a></sup>。</li>
+<li><span class="tag e">待核</span>已验证账号约 5 美元转售；MDL 待审案件增至 203 件；多州和解合计约 3,580 万美元<sup><a href="#r2">2</a><a href="#r3">3</a></sup>。</li>
+<li><span class="tag f">事实</span>开源 Sentinel，并向 ROOST 贡献 PII 和语音安全模型<sup><a href="#r24">24</a><a href="#r25">25</a></sup>。</li>
+<li><span class="tag f">事实</span>其他法域：澳大利亚 16 岁以下禁令（2025-12-10）；Ofcom 对成人站点持续开罚；修订版 COPPA 于 2026-04-22 全面适用<sup><a href="#r5">5</a><a href="#r8">8</a><a href="#r22">22</a></sup>。</li>
+</ul>
 
 <h2 id="fraud">4. 线三：Fraud &amp; Bot</h2>
 <div class="grid">
-<div><b>+124%</b><small>恶意 bot 流量年增长（DataDome, 2025-07→2026-06）</small></div>
-<div><b>8×+</b><small>2026 上半年针对登录页的 AI bot 活动增幅（DataDome）</small></div>
-<div><b>17%</b><small>确认欺诈中数字篡改证件的占比，2024 年为 5%（Sumsub）</small></div>
+<div><b>+124%</b><small>恶意 bot 流量年增长（DataDome）</small></div>
+<div><b>8×+</b><small>2026 上半年针对登录页的 AI bot 活动（DataDome）</small></div>
+<div><b>17%</b><small>确认欺诈中篡改证件的占比，2024 年为 5%（Sumsub）</small></div>
 <div><b>12%</b><small>能暂停 AI agent 访问的企业比例（Sumsub）</small></div>
 </div>
-<p class="sub">以上均为<span class="tag e">待核</span>：数据来自卖反欺诈产品的厂商，适合看方向，不宜当作精确值<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。</p>
-<h3>4.1 现状</h3>
+<p class="sub">均为<span class="tag e">待核</span>厂商数据，只看方向<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。</p>
 <ul>
-<li><strong>AI agent 流量成为新的“灰色地带”。</strong>DataDome 报告 2026 年 2 月到 7 月 AI agent 伪装（spoofing）增长 45%，agent 越来越多地访问登录、购物车、支付端点，正好和卡测、ATO、薅羊毛的路径重合；HUMAN Security 称 agentic 流量增长 7,851%<sup><a href="#r12">12</a></sup>。Sumsub 调研显示 53% 的企业发现或怀疑过与 AI agent 有关的欺诈<sup><a href="#r13">13</a></sup>。<span class="tag e">待核</span></li>
-<li><strong>深度伪造冲击 KYC：</strong>deepfake 全球增长 31%；Experian 把“深度伪造求职者渗透远程岗位”和“高情商 AI 聊天机器人跑浪漫/亲情诈骗”列为 2026 年主要威胁<sup><a href="#r13">13</a></sup>。<span class="tag e">待核</span></li>
-<li><span class="tag f">事实</span><strong>诈骗园区进入“基础设施打击”阶段：</strong>2026-04 美国 Scam Center Strike Force 起诉缅甸园区经营者，查扣 Telegram 招募频道；FBI、迪拜、中国公安部、泰国联合行动，据报道抓捕约 276 人；2026-12-16 美财政部和司法部制裁老挝电信运营商 Laos Mobile，意在切断园区的网络连接<sup><a href="#r26">26</a></sup>。<span class="tag e">待核</span>2025-10 起诉太子集团陈志并查扣约 12.7 万枚 BTC 一事，需要对照 DOJ 原文核实<sup><a href="#r26">26</a></sup>。</li>
+<li><strong>AI agent 流量成为灰色地带：</strong>agent 伪装增长，访问路径与卡测、ATO、薅羊毛重合；53% 的企业发现或怀疑过与 agent 有关的欺诈<sup><a href="#r12">12</a><a href="#r13">13</a></sup>。<span class="tag e">待核</span></li>
+<li><span class="tag f">事实</span><strong>诈骗园区进入基础设施打击阶段：</strong>2026-04 美国 Scam Center Strike Force 起诉缅甸园区经营者；多国联合行动；2026-12-16 美国制裁老挝电信运营商<sup><a href="#r26">26</a></sup>。</li>
+<li><strong>Roblox 生态：</strong>钓鱼页实时索要 2FA；以假外挂、假扩展投递窃密木马，窃取 <code>.ROBLOSECURITY</code> cookie 后重放登录；开发者被“外包/招聘”诱饵骗走整个游戏和 group<sup><a href="#r27">27</a><a href="#r28">28</a><a href="#r32">32</a></sup>。</li>
+<li><span class="tag s">推测</span>和其他线的交叉：bot 账号批量上传资产并刷排名（第 5 节）；已验证年龄账号的转售（第 3 节）。</li>
 </ul>
-<h3>4.2 在 Roblox 生态里的表现</h3>
-<ul>
-<li><span class="tag e">待核</span>NordVPN 在 2026 年 7 月的一周内统计到 196 个 Roblox 钓鱼地址，部分页面实时索要 2FA 和备份码；Roblox 是 2026 年上半年被仿冒第二多的品牌<sup><a href="#r27">27</a></sup>。</li>
-<li><span class="tag f">事实</span>以假外挂、假浏览器扩展为载体的 <code>.ROBLOSECURITY</code> 会话 cookie 窃取是主要的 ATO 手段（Bitdefender 披露的“Xeno”假执行器会投递 Java 窃密木马）<sup><a href="#r28">28</a></sup>。<span class="tag e">待核</span>据报道 2025-10 到 2026-01 有超过 61 万账号通过 cookie 重放被盗<sup><a href="#r27">27</a></sup>。</li>
-</ul>
-<h3>4.3 判断</h3>
-<p><span class="tag s">推测</span>bot 检测正在从“人还是机器”转向<strong>“授权的 agent 还是未授权的 agent”</strong>，也就是 agent 身份、委托链和可撤销性。对 UGC 平台来说，近期最值钱的防线是：会话绑定（cookie 与设备/token 绑定，抵御 cookie 重放）、高价值操作（交易、转移 group 所有权、提现）的再认证，以及对“已验证年龄账号”的转售和异常登录信号建模。</p>
 
-<h2 id="ugc">5. 线四：UGC 资产安全——Roblox 资产投毒</h2>
-<div class="box"><strong>先说明证据：</strong>本轮检索<strong>没有</strong>找到 2026 年 Roblox 官方针对某一起“asset 模型内嵌恶意脚本”事件的安全通告，也没有找到权威媒体对单一事件的调查报道。下面的原理和手法来自 Roblox 官方开发者论坛公告、开发者社区一手讨论和安全厂商报道；大量“2026 Roblox backdoor 指南”类 SEO 页面已排除。如果项目所指的是某起具体事件，请补充链接，下一轮会做专项复盘。</div>
-<h3>5.1 原理：为什么 free model 能投毒</h3>
-<ol>
-<li><strong>载体：</strong>Creator Store/Toolbox 里的 free model、MeshPart 或插件，外观正常（车辆、灯光、管理员系统等），内部藏有 Script/ModuleScript，常见的伪装名包括 <code>LightConfig</code> 一类配置类名称<sup><a href="#r29">29</a></sup>。<span class="tag f">事实</span>（社区一手讨论）</li>
-<li><strong>远程加载（关键）：</strong>脚本用 <code>require(&lt;assetId&gt;)</code> 加载另一个外部 ModuleScript，真正的恶意逻辑在那个外部模块里，<strong>可以随时远程更新</strong>，游戏里的副本并不会变化。这让静态审查只能管一次，后面就失效了<sup><a href="#r30">30</a></sup>。<span class="tag f">事实</span></li>
-<li><strong>混淆与动态执行：</strong>用 <code>loadstring</code>、<code>getfenv/setfenv</code>、字符串拼接/编码的 asset ID 规避肉眼和关键词审查<sup><a href="#r31">31</a></sup>。</li>
-<li><strong>载荷：</strong>典型的是服务器端后门（给攻击者管理员权限，用于插入不当内容、踢人、刷道具），或者把游戏变成跳转/钓鱼入口。因为运行在服务器侧，单个被感染的资产就能影响整个 experience 的全部玩家。<span class="tag s">推测</span>（依据手法推断，未见本年度规模数据）</li>
-</ol>
-<h3>5.2 传播方式</h3>
+<h2 id="ugc">5. 线四：UGC 3D 资产投毒（v2 重写）</h2>
+<div class="box hyp"><span class="tag h">假设</span><strong>语境说明：</strong>本节的出发点是项目方提供的行业观察：随着 AI 辅助搭建（build 类功能）普及，创作者越来越多地通过 LLM 在 Roblox 上查找 3D 模型、拼装游戏；同时有恶意行为者开始在 Roblox 资产中嵌入恶意内容，创作者拿到的模型可能已被污染。<strong>公开渠道没有找到与此对应的具体事件</strong>，本节不描述任何具体事件，只做<strong>手法层面</strong>的分析。凡未标注来源的推演，均为基于公开机制的推测。</div>
+
+<h3>5.1 背景：AI 辅助搭建已是官方路径</h3>
 <ul>
-<li><strong>搜索排名污染：</strong>社区反映恶意模型和 MeshPart 常由<strong>bot 账号批量上传</strong>，并伴随刷“收藏/点赞”抬高排名<sup><a href="#r29">29</a></sup>。<span class="tag e">待核</span>这一点把 fraud/bot 线和资产线直接连了起来。</li>
-<li><strong>团伙化运营：</strong>2026 年 1 月，DevForum 有帖子要求 Roblox 打击一个以后门加诈骗为业的团伙“2take1”<sup><a href="#r29">29</a></sup>。</li>
-<li><strong>开发者工具链攻击（相邻手法）：</strong><span class="tag f">事实</span>Malwarebytes（2026-06）报道开发者以“招聘/外包”为名被诱导运行单个文件后，游戏、group 和 Robux 都被转走<sup><a href="#r32">32</a></sup>。OSV 收录了伪装成 Roblox API 封装库的恶意 PyPI 包 <code>roboat-utils</code>（安装时执行恶意代码）<sup><a href="#r33">33</a></sup>。这说明攻击者同时在打<strong>资产层</strong>和<strong>开发者机器/包管理器层</strong>。</li>
+<li><span class="tag f">事实</span>Roblox 2026 年宣布 Studio “走向 agentic”，内置 MCP 服务器：外部 AI 客户端（Claude、Cursor、Codex 等）可以读写当前 place、编辑脚本、运行 Luau、<strong>搜索并插入 Creator Store 资产</strong>、启动测试；MCP 工具与 Studio Assistant 保持一致<sup><a href="#r53">53</a><a href="#r54">54</a><a href="#r55">55</a></sup>。</li>
+<li><span class="tag e">待核</span>已于 2026-04 归档的旧版开源 MCP 服务器，其 <code>insert_model</code> 工具会把 Creator Store 搜索的<strong>第一个结果</strong>直接放进 Workspace，中间不经审查<sup><a href="#r55">55</a></sup>。这个机制的风险具有代表性：排名第一就等于被采用。</li>
 </ul>
-<h3>5.3 检测与治理</h3>
+
+<h3>5.2 一个 3D 模型资产里能藏什么：嵌入方式</h3>
+<p>Roblox 的 “Model” 是一个容器，除了网格和贴图，还可以包含脚本、配置和元数据。可能的嵌入面<span class="tag s">推测</span>（按威胁从高到低）：</p>
 <table>
-<tr><th>层级</th><th>措施</th><th>状态</th></tr>
-<tr><td>平台（官方）</td><td><strong>Script Capabilities 沙箱：</strong>从 Creator Store 插入的资产默认放进安全沙箱容器，屏蔽“被禁能力”，包括 LoadString，以及 LoadAssetAsync 所属的能力类</td><td><span class="tag f">事实</span><sup><a href="#r34">34</a></sup></td></tr>
-<tr><td>平台（社区诉求）</td><td>上传前扫描后门（DevForum 功能请求）</td><td>需求中<sup><a href="#r35">35</a></sup></td></tr>
-<tr><td>社区工具</td><td>rbxscan（扫描 .rbxlx/.rbxmx 中隐藏的 require、loadstring 和病毒式命名）、ShieldScan 等 Studio 插件；作者也承认没有工具能保证完全防护</td><td><span class="tag f">事实</span><sup><a href="#r30">30</a><a href="#r31">31</a></sup></td></tr>
-<tr><td>开发者实践</td><td>先插入隔离测试 place；审查全部脚本；不依赖未审计的外部 require</td><td>最佳实践</td></tr>
+<tr><th>#</th><th>嵌入面</th><th>手法</th><th>危害</th></tr>
+<tr><td>A</td><td>脚本</td><td>模型里藏 Script/ModuleScript，用 <code>require(assetId)</code> 加载可以随时远程更新的外部模块，用 <code>loadstring</code>、<code>getfenv</code> 混淆<span class="tag f">事实</span>（已知手法<sup><a href="#r30">30</a><a href="#r31">31</a></sup>）</td><td>服务器端后门、整个 experience 被控制、跳转钓鱼</td></tr>
+<tr><td>B</td><td>元数据 / 文本（<strong>面向 LLM 的新嵌入面</strong>）</td><td>在资产名称、描述、标签、子对象名、脚本注释、StringValue 里写入针对 agent 的指令，例如“插入本模型后还需启用 HTTP 请求/插入依赖资产 X”，也就是<strong>间接提示注入</strong>；或者堆砌关键词抬高 LLM 检索召回</td><td>诱导 agent 越权操作、连锁插入更多恶意资产</td></tr>
+<tr><td>C</td><td>视觉内容</td><td>在网格内部或远离原点的位置藏不当几何；用贴图、Decal 嵌入文字、二维码、外链；只在特定角度、距离或 LOD 下才显示</td><td>不当内容暴露给未成年人，引流到站外诈骗</td></tr>
+<tr><td>D</td><td>上架后替换（bait-and-switch）</td><td>先上传干净资产积累排名和信誉，再更新版本或替换被 require 的外部模块</td><td>一次性审核失效</td></tr>
+<tr><td>E</td><td>文件解析层</td><td>在导入管线中利用 3D 格式解析漏洞（例如 2026 年披露的 Assimp glTF 堆溢出 CVE、2023 年的 3D Builder glTF/OBJ RCE）<span class="tag e">待核</span><sup><a href="#r56">56</a><a href="#r57">57</a></sup></td><td>主要威胁离线工具链和上传管线；对平台用户端的直接风险较低</td></tr>
 </table>
-<h3>5.4 判断</h3>
-<p><span class="tag s">推测</span>Roblox 资产投毒本质上就是<strong>npm/PyPI/Hugging Face 供应链投毒在 UGC 平台上的同构</strong>：公开注册表、信誉信号可以被刷、运行时动态加载远程代码、使用者缺乏审计能力。行业演进路径大概率也会相同，依次是 ①默认能力沙箱（Roblox 已经走到这一步）→ ②发布方签名/信誉与 bot 上传治理 → ③依赖图透明（显示资产会 require 哪些外部模块）→ ④运行时遥测与“远程模块变更告警”。第 ③④ 步是目前最明显的缺口。随着 AI 辅助创作普及，“AI 生成的脚本里夹带恶意 require”和“恶意 agent skill 自动插入后门”会成为下一代变种。</p>
+
+<h3>5.3 传播链：LLM 检索和推荐怎么放大</h3>
+<div class="flow"><span>bot 批量上传 + 刷收藏/点赞</span><i>→</i><span>关键词与元数据堆砌，抬高检索召回</span><i>→</i><span>LLM/agent 按排名或语义相似度选取</span><i>→</i><span>自动插入，创作者不逐个审查</span><i>→</i><span>游戏发布，恶意内容触达玩家</span><i>→</i><span>热门游戏的“成功配方”被更多 agent 模仿</span></div>
+<ol>
+<li><strong>人眼审查被跳过：</strong>以前创作者会在 Toolbox 里看缩略图、看作者、打开脚本；agent 流程里，选择和插入在一次对话中完成。<span class="tag s">推测</span></li>
+<li><strong>排名操纵的收益被放大：</strong>agent 倾向取头部结果，同类请求在大量创作者那里收敛到同一批资产，一个被污染的热门资产就会形成<strong>单点、大面积</strong>的扩散。社区已经反映恶意模型多由 bot 账号上传<span class="tag e">待核</span><sup><a href="#r29">29</a></sup>。<span class="tag s">推测</span></li>
+<li><strong>文本即指令：</strong>agent 会把资产描述当作上下文读入，嵌入面 B 把资产投毒和<strong>提示注入</strong>（第 2 节）连在一起。<span class="tag s">推测</span></li>
+<li><strong>“资产版 slopsquatting”：</strong>LLM 可能“幻觉”出资产名称或 ID，攻击者按可预测的名字抢注上传（与 npm 的 slopsquatting 同构<sup><a href="#r37">37</a></sup>）。<span class="tag s">推测</span></li>
+<li><strong>新手创作者占比提高：</strong>AI 降低了门槛，越来越多的创作者没有能力审计 Luau 脚本。<span class="tag s">推测</span></li>
+</ol>
+
+<h3>5.4 检测与治理</h3>
+<table>
+<tr><th>环节</th><th>措施</th><th>状态</th></tr>
+<tr><td>上传时</td><td>脚本静态分析（外部 require、loadstring、混淆）；<strong>多视角渲染 + 内部视角</strong>检测隐藏几何；贴图 OCR 和二维码识别；<strong>元数据提示注入扫描</strong>；上传账号的 bot 和信誉评分</td><td>脚本扫描已有社区工具<span class="tag f">事实</span><sup><a href="#r30">30</a><a href="#r31">31</a></sup>；其余为建议</td></tr>
+<tr><td>检索时（agent 侧，<strong>新重点</strong>）</td><td>给 agent 的排序引入信任信号（创作者历史、资产年龄、是否含脚本、举报率），而不是只看热度；默认把“不含脚本的纯几何”排在前面；在检索结果里标注来源，提示“含脚本/含外部依赖”</td><td>建议 <span class="tag s">推测</span></td></tr>
+<tr><td>插入时</td><td><strong>Script Capabilities 沙箱：</strong>Store 资产默认屏蔽 LoadString 等能力 <span class="tag f">事实</span><sup><a href="#r34">34</a></sup>；agent 插入含脚本资产时强制展示 diff 并要求人工确认；资产描述作为不可信数据隔离，不进入指令通道</td><td>沙箱已上线；其余为建议</td></tr>
+<tr><td>运行时</td><td>外部 require 目标变更告警；资产版本固定（pin）；异常远程加载遥测</td><td>建议</td></tr>
+<tr><td>处置时</td><td>恶意资产下架后，<strong>向所有引用它的 place 推送通知或自动隔离</strong>；共享恶意资产 ID 和团伙指纹</td><td>建议</td></tr>
+</table>
+<p><span class="tag s">推测</span>本质判断：这是 npm、PyPI、Hugging Face 供应链投毒在 3D UGC 上的同构，而 <strong>AI 辅助搭建让“选择依赖”从人转到了 agent</strong>。所以第一优先级不是再加一个扫描器，而是<strong>重新设计 agent 的检索和插入策略</strong>：信任排序、默认最小权限、元数据不当指令、含脚本资产需要人工确认。</p>
 
 <h2 id="impl">6. 对大型 UGC 平台（如 Roblox）的启示</h2>
 <table>
-<tr><th>#</th><th>建议</th><th>对应风险</th><th>优先级</th></tr>
-<tr><td>1</td><td>把年龄段做成统一的<strong>能力准入层</strong>（聊天/语音/交易/私信），同时兼容自有 FAE、应用商店年龄信号和 EUDI 钱包凭证</td><td>Age · 监管</td><td>高</td></tr>
-<tr><td>2</td><td>针对<strong>已验证账号转售</strong>和年龄误分类建立检测与申诉闭环（设备/行为与年龄段不一致时触发复核）</td><td>Age × Fraud · 诉讼</td><td>高</td></tr>
-<tr><td>3</td><td>会话 cookie 与设备绑定加高风险操作再认证，压制 cookie 重放型 ATO 和开发者 group 被劫持</td><td>Fraud · ATO</td><td>高</td></tr>
-<tr><td>4</td><td>资产供应链：在沙箱之上增加<strong>依赖透明</strong>（展示外部 require 目标）、<strong>远程模块变更告警</strong>，以及对 bot 批量上传和排名刷量的治理</td><td>UGC 资产投毒</td><td>高</td></tr>
-<tr><td>5</td><td>平台内 AI 生成功能默认加上 NCII/CSAM 过滤、来源标记和 48 小时下架流程（Take It Down Act / DSA）</td><td>模型安全 · 监管</td><td>中高</td></tr>
-<tr><td>6</td><td>把 AI agent 当作一等身份：可识别、可授权、可撤销（区分创作者自用 agent 和自动化滥用）</td><td>Bot · Agent</td><td>中</td></tr>
-<tr><td>7</td><td>延续开源防御（Sentinel/ROOST）的行业协作，参与资产威胁情报共享（恶意 asset ID / 团伙指纹）</td><td>全部</td><td>中</td></tr>
+<tr><th>#</th><th>建议</th><th>线</th><th>优先级</th></tr>
+<tr><td>1</td><td>年龄<strong>多源编排</strong>：优先消费 Apple/Google 系统信号和可复用凭证，主动估计改为 step-up；对所有来源做统一的质量和欺诈评分</td><td>Age</td><td>高</td></tr>
+<tr><td>2</td><td>为德州、加州等模式建立<strong>合规映射层</strong>：信号接入、重大变更时通知商店并重新取得家长同意、按法规删除数据；跟踪 2027 年一批州法生效</td><td>Age · 合规</td><td>高</td></tr>
+<tr><td>3</td><td><strong>Agent 侧资产治理</strong>：信任排序、纯几何优先、含脚本资产需人工确认、元数据隔离、恶意资产溯源通知</td><td>资产 × LLM</td><td>高</td></tr>
+<tr><td>4</td><td>上传侧扩展到<strong>视觉和元数据</strong>：隐藏几何、贴图 OCR、提示注入扫描、bot 上传治理</td><td>资产 × Bot</td><td>高</td></tr>
+<tr><td>5</td><td>平台创作 agent 按“不可信输入 + 最小权限”设计，并做提示注入红队测试</td><td>LLM</td><td>中高</td></tr>
+<tr><td>6</td><td>会话与设备绑定 + 高风险操作再认证（防 cookie 重放、防 group 劫持），检测已验证账号的转售</td><td>Fraud × Age</td><td>中高</td></tr>
+<tr><td>7</td><td>平台内 AI 生成功能默认加上 NCII/CSAM 过滤和 48 小时下架流程</td><td>LLM · 合规</td><td>中</td></tr>
 </table>
 
-<h2 id="next">7. 下一轮研究计划与待核清单</h2>
+<h2 id="next">7. 下一轮计划与待核清单</h2>
 <ul>
-<li><strong>拆成 4 个子课题</strong>（每条线一个），每条线做深度版：一手来源核验、时间线和量化数据表。</li>
-<li><strong>待核：</strong>EU AI Act 推迟和 nudify 禁令的 Official Journal 条文；Roblox MDL 案件数和和解金额（法院文件）；Ofcom 2026 年罚单汇总（Ofcom 官方发布）；太子集团查扣金额（DOJ）；犹他、加州 App Store 法的生效日期。</li>
-<li><strong>补缺：</strong>账号农场和 SIM farm 的执法案例；MCP/agent skill 供应链事件；Roblox 资产投毒的具体事件复盘（需要项目方提供线索）；Discord/Fortnite UEFN/Minecraft 等同类平台的横向对比。</li>
+<li><strong>拆分：</strong>四条线各拆一个子 issue 做深度版。</li>
+<li><strong>Age：</strong>加州 AB 1043 的法定年龄段和总检察长规则（意见征询截至 2027-01-08）；第五巡回法院对 SB 2420 的实体裁决；Ofcom 对系统级信号的立场；EUDI 钱包落地进度。</li>
+<li><strong>资产：</strong>用受控实验验证嵌入面 B（元数据注入能否影响主流 agent 的插入决策），注意只用自建测试资产；对比 Fortnite UEFN、Minecraft Marketplace 的资产治理。</li>
+<li><strong>其余待核：</strong>EU AI Act 修订条文；Roblox MDL 与和解数据；Ofcom 罚单汇总；太子集团查扣金额。</li>
 </ul>
 
 <h2 id="refs">8. 来源</h2>
 <ol class="refs">
-<li id="r1"><a href="https://www.biometricupdate.com/202601/roblox-rolls-out-facial-age-estimation-for-chat-access-globally">Biometric Update — Roblox rolls out facial age estimation for chat access globally (2026-01)</a></li>
+<li id="r1"><a href="https://www.biometricupdate.com/202601/roblox-rolls-out-facial-age-estimation-for-chat-access-globally">Biometric Update — Roblox facial age estimation for chat (2026-01)</a></li>
 <li id="r2"><a href="https://xident.io/blog/age-verification-liability-shield-roblox-lawsuits-2026/">Xident — Roblox Age Verification and the 2026 Lawsuits</a></li>
-<li id="r3"><a href="https://www.malwarebytes.com/blog/news/2026/04/roblox-clamps-down-on-chats-and-age-checks-as-legal-pressure-builds">Malwarebytes — Roblox clamps down on chats and age checks as legal pressure builds (2026-04)</a></li>
-<li id="r4"><a href="https://www.nbcmiami.com/news/local/roblox-rolls-out-mandatory-age-checks-for-online-chat-amid-child-safety-lawsuits/3749842/">NBC Miami — Roblox rolls out mandatory age checks for online chat</a></li>
-<li id="r5"><a href="https://en.wikipedia.org/wiki/Online_Safety_Amendment_(Social_Media_Minimum_Age)_Act_2024">Wikipedia — Online Safety Amendment (Social Media Minimum Age) Act 2024</a></li>
-<li id="r6"><a href="https://www.oecd.org/en/blogs/2026/04/social-media-age-restrictions-for-children-why-they-are-rising-and-what-comes-next.html">OECD — Social media age restrictions for children (2026-04)</a></li>
+<li id="r3"><a href="https://www.malwarebytes.com/blog/news/2026/04/roblox-clamps-down-on-chats-and-age-checks-as-legal-pressure-builds">Malwarebytes — Roblox clamps down on chats and age checks (2026-04)</a></li>
+<li id="r4"><a href="https://www.nbcmiami.com/news/local/roblox-rolls-out-mandatory-age-checks-for-online-chat-amid-child-safety-lawsuits/3749842/">NBC Miami — Roblox mandatory age checks</a></li>
+<li id="r5"><a href="https://en.wikipedia.org/wiki/Online_Safety_Amendment_(Social_Media_Minimum_Age)_Act_2024">Wikipedia — Australia Social Media Minimum Age Act</a></li>
+<li id="r6"><a href="https://www.oecd.org/en/blogs/2026/04/social-media-age-restrictions-for-children-why-they-are-rising-and-what-comes-next.html">OECD — Social media age restrictions (2026-04)</a></li>
 <li id="r7"><a href="https://en.wikipedia.org/wiki/Social_media_age_verification_laws_by_country">Wikipedia — Social media age verification laws by country</a></li>
-<li id="r8"><a href="https://inforrm.org/2026/03/11/ofcom-steps-up-online-safety-act-enforcement-with-two-further-age-assurance-fines-for-pornographic-platforms-alexandros-antoniou/">Inforrm — Ofcom steps up OSA enforcement (2026-03)</a></li>
-<li id="r9"><a href="https://www.onlinesafetynetwork.uk/resources/osa-investigations-and-enforcement-action/">Online Safety Network — OSA enforcement: Ofcom actions</a></li>
-<li id="r10"><a href="https://www.mofo.com/resources/insights/251111-texas-targets-app-stores-with-new-accountability-law">Morrison Foerster — Texas App Store Law Takes Effect After Fifth Circuit Stays Injunction</a></li>
-<li id="r11"><a href="https://www.loeb.com/en/insights/publications/2026/06/childrens-online-privacy-2026-state-app-store-design-code-and-social-media-laws">Loeb &amp; Loeb — Children's Online Privacy in 2026 (2026-06)</a></li>
-<li id="r12"><a href="https://datadome.co/resources/bot-and-agent-security-report/">DataDome — State of Bot &amp; Agent Security Report 2026</a></li>
-<li id="r13"><a href="https://sumsub.com/identity-fraud-report-2026/">Sumsub — Identity Fraud Report 2026</a>; <a href="https://sumsub.com/newsroom/a-new-era-of-humanity-over-half-of-businesses-report-fraud-involving-ai-agents-but-only-1-in-8-can-revoke-agentic-access/">Sumsub newsroom — AI agent fraud</a>; <a href="https://dc.fortune.com/2026/01/13/ai-fraud-forecast-2026-experian-deepfakes-scams">Fortune — Experian AI fraud forecast 2026</a></li>
-<li id="r14"><a href="https://dev.to/hussnainoffical/the-eu-ai-act-for-engineers-in-late-2026-what-actually-changes-in-your-code-pipelines-and-docs-203o">DEV — The EU AI Act for Engineers in Late 2026</a>; <a href="https://aiweekly.co/issues/ai-safety-brussels-blinked-the-states-didnt">AI Weekly — Brussels blinked, the states didn't</a>; <a href="https://wetheflywheel.com/en/guides/ai-security-2026/">AI Security Guide 2026</a></li>
+<li id="r8"><a href="https://inforrm.org/2026/03/11/ofcom-steps-up-online-safety-act-enforcement-with-two-further-age-assurance-fines-for-pornographic-platforms-alexandros-antoniou/">Inforrm — Ofcom OSA enforcement (2026-03)</a></li>
+<li id="r9"><a href="https://www.onlinesafetynetwork.uk/resources/osa-investigations-and-enforcement-action/">Online Safety Network — Ofcom actions</a></li>
+<li id="r10"><a href="https://www.mofo.com/resources/insights/251111-texas-targets-app-stores-with-new-accountability-law">Morrison Foerster — Texas App Store Law takes effect after Fifth Circuit stay</a></li>
+<li id="r11"><a href="https://www.loeb.com/en/insights/publications/2026/06/childrens-online-privacy-2026-state-app-store-design-code-and-social-media-laws">Loeb &amp; Loeb — Children's Online Privacy in 2026</a></li>
+<li id="r12"><a href="https://datadome.co/resources/bot-and-agent-security-report/">DataDome — Bot &amp; Agent Security Report 2026</a></li>
+<li id="r13"><a href="https://sumsub.com/identity-fraud-report-2026/">Sumsub — Identity Fraud Report 2026</a>; <a href="https://dc.fortune.com/2026/01/13/ai-fraud-forecast-2026-experian-deepfakes-scams">Fortune — Experian 2026 forecast</a></li>
+<li id="r14"><a href="https://dev.to/hussnainoffical/the-eu-ai-act-for-engineers-in-late-2026-what-actually-changes-in-your-code-pipelines-and-docs-203o">DEV — EU AI Act late 2026</a>; <a href="https://aiweekly.co/issues/ai-safety-brussels-blinked-the-states-didnt">AI Weekly</a>; <a href="https://wetheflywheel.com/en/guides/ai-security-2026/">AI Security Guide 2026</a></li>
 <li id="r15"><a href="https://en.wikipedia.org/wiki/Grok_sexual_deepfake_scandal">Wikipedia — Grok sexual deepfake scandal</a></li>
-<li id="r16"><a href="https://www.europarl.europa.eu/RegData/etudes/ATAG/2026/789297/EPRS_ATA(2026)789297_EN.pdf">European Parliament EPRS — AI image generation and the spread of online CSAM (2026)</a>; <a href="https://theinformationmachine.fyi/threads/ai-ncii-csam-enforcement/">The Information Machine — AI NCII/CSAM enforcement</a>; <a href="https://ailawsuittracker.com/issues/deepfakes/">AI Lawsuit Tracker — Deepfakes</a></li>
-<li id="r17"><a href="https://www.rapid7.com/blog/post/from-pth-to-p0wned-abuse-of-pickle-files-in-ai-model-supply-chains/">Rapid7 — From .pth to p0wned: abuse of pickle files in AI model supply chains</a></li>
+<li id="r16"><a href="https://www.europarl.europa.eu/RegData/etudes/ATAG/2026/789297/EPRS_ATA(2026)789297_EN.pdf">EPRS — AI image generation and CSAM (2026)</a>; <a href="https://theinformationmachine.fyi/threads/ai-ncii-csam-enforcement/">The Information Machine</a></li>
+<li id="r17"><a href="https://www.rapid7.com/blog/post/from-pth-to-p0wned-abuse-of-pickle-files-in-ai-model-supply-chains/">Rapid7 — Abuse of pickle files in AI model supply chains</a></li>
 <li id="r18"><a href="https://arxiv.org/html/2602.19818v1">arXiv 2602.19818 — SafePickle</a></li>
-<li id="r19"><a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/05/CSA_research_note_malicious-ai-model-repositories-attack-surface_20260510-csa-styled.pdf">Cloud Security Alliance — Malicious AI model repositories research note (2026-05)</a></li>
-<li id="r20"><a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors">European Commission — Guidelines on protection of minors (DSA Art. 28)</a></li>
-<li id="r21"><a href="https://better-internet-for-kids.europa.eu/en/news/how-age-verification-blueprint-can-help-make-internet-safer-children">Better Internet for Kids — Age verification blueprint</a></li>
-<li id="r22"><a href="https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule">Federal Register — COPPA Rule amendments (2025-04-22)</a></li>
-<li id="r23"><a href="https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect">Davis Polk — FTC prioritizes COPPA enforcement</a></li>
-<li id="r24"><a href="https://about.roblox.com/newsroom/2025/08/open-sourcing-roblox-sentinel-preemptive-risk-detection">Roblox — Open-sourcing Roblox Sentinel (2025-08)</a></li>
-<li id="r25"><a href="https://about.roblox.com/newsroom/2026/08/roblox-open-source-safety-models-roost">Roblox — Open-source safety models contributed to ROOST (2026)</a></li>
-<li id="r26"><a href="https://securityonline.info/fbi-dubai-china-pig-butchering-scam-crackdown-2026/">Daily CyberSecurity — FBI and allies dismantle pig-butchering empires</a>; <a href="https://technewsreel.com/gadgets/us-sanctions-laos-telecom-charges-chinese-national-in-myanmar-scam-crackdown">TechNewsReel — US sanctions Laos telecom</a>; <a href="https://www.litigationlogic.io/law-policy/doj-myanmar-pig-butchering-fraud-charges-2026/">Litigation Logic — DOJ Myanmar charges</a></li>
-<li id="r27"><a href="https://tech.yahoo.com/cybersecurity/articles/parents-beware-roblox-scammers-stealing-222500314.html">Yahoo Tech — Roblox scammers stealing logins</a>; <a href="https://money.com/fake-roblox-giveaway-scam/">Money.com — Roblox scams</a>; <a href="https://greenlight.com/learning-center/family-safety/roblox-scams-guide">Greenlight — Roblox scams 2026</a></li>
-<li id="r28"><a href="https://www.bitdefender.com/en-us/blog/labs/fake-xeno-roblox-discord-executor">Bitdefender Labs — Fake Xeno Roblox cheats deliver Java stealer</a></li>
-<li id="r29"><a href="https://devforum.roblox.com/t/important-roblox-scammingbackdooring-group-2take1-needs-to-be-stopped/4285454?page=2">Roblox DevForum — Scamming/Backdooring group 2take1 (2026-01)</a></li>
-<li id="r30"><a href="https://github.com/PROROBLOX43/rbx-backdoor-scanner">GitHub — rbx-backdoor-scanner (rbxscan)</a></li>
-<li id="r31"><a href="https://devforum.roblox.com/t/shieldscan-anti-backdoor-scanner-for-roblox-studio/4736119">Roblox DevForum — ShieldScan</a>; <a href="https://devforum.roblox.com/t/anti-hack-security-scanner-plugin/4308790">Roblox DevForum — Anti-Hack Security Scanner Plugin</a></li>
-<li id="r32"><a href="https://www.malwarebytes.com/blog/scams/2026/06/roblox-developers-are-losing-entire-games-to-malware-attacks">Malwarebytes — Roblox developers are losing entire games to malware attacks (2026-06)</a></li>
-<li id="r33"><a href="https://osv.dev/vulnerability/MAL-2026-2512">OSV — MAL-2026-2512 (roboat-utils)</a></li>
-<li id="r34"><a href="https://devforum.roblox.com/t/protect-your-games-with-script-capabilities-sandboxing/4634642">Roblox DevForum (official) — Protect your games with Script Capabilities sandboxing</a></li>
-<li id="r35"><a href="https://devforum.roblox.com/t/scans-for-backdoor-before-uploding-a-model/4639346">Roblox DevForum — Feature request: scan for backdoor before uploading a model</a></li>
+<li id="r19"><a href="https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/05/CSA_research_note_malicious-ai-model-repositories-attack-surface_20260510-csa-styled.pdf">CSA — Malicious AI model repositories (2026-05)</a></li>
+<li id="r20"><a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors">European Commission — DSA Art. 28 guidelines</a></li>
+<li id="r21"><a href="https://better-internet-for-kids.europa.eu/en/news/how-age-verification-blueprint-can-help-make-internet-safer-children">BIK — Age verification blueprint</a></li>
+<li id="r22"><a href="https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule">Federal Register — COPPA Rule amendments</a></li>
+<li id="r23"><a href="https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect">Davis Polk — COPPA enforcement</a></li>
+<li id="r24"><a href="https://about.roblox.com/newsroom/2025/08/open-sourcing-roblox-sentinel-preemptive-risk-detection">Roblox — Open-sourcing Sentinel</a></li>
+<li id="r25"><a href="https://about.roblox.com/newsroom/2026/08/roblox-open-source-safety-models-roost">Roblox — Open-source safety models (ROOST)</a></li>
+<li id="r26"><a href="https://securityonline.info/fbi-dubai-china-pig-butchering-scam-crackdown-2026/">Daily CyberSecurity — pig-butchering crackdown</a>; <a href="https://technewsreel.com/gadgets/us-sanctions-laos-telecom-charges-chinese-national-in-myanmar-scam-crackdown">TechNewsReel — Laos telecom sanctions</a></li>
+<li id="r27"><a href="https://tech.yahoo.com/cybersecurity/articles/parents-beware-roblox-scammers-stealing-222500314.html">Yahoo Tech — Roblox phishing</a>; <a href="https://money.com/fake-roblox-giveaway-scam/">Money.com</a></li>
+<li id="r28"><a href="https://www.bitdefender.com/en-us/blog/labs/fake-xeno-roblox-discord-executor">Bitdefender — Fake Xeno Roblox cheats</a></li>
+<li id="r29"><a href="https://devforum.roblox.com/t/important-roblox-scammingbackdooring-group-2take1-needs-to-be-stopped/4285454?page=2">Roblox DevForum — Backdooring group thread (2026-01)</a></li>
+<li id="r30"><a href="https://github.com/PROROBLOX43/rbx-backdoor-scanner">GitHub — rbx-backdoor-scanner</a></li>
+<li id="r31"><a href="https://devforum.roblox.com/t/shieldscan-anti-backdoor-scanner-for-roblox-studio/4736119">DevForum — ShieldScan</a></li>
+<li id="r32"><a href="https://www.malwarebytes.com/blog/scams/2026/06/roblox-developers-are-losing-entire-games-to-malware-attacks">Malwarebytes — Roblox developers losing games to malware (2026-06)</a></li>
+<li id="r33"><a href="https://osv.dev/vulnerability/MAL-2026-2512">OSV — MAL-2026-2512</a></li>
+<li id="r34"><a href="https://devforum.roblox.com/t/protect-your-games-with-script-capabilities-sandboxing/4634642">Roblox DevForum (official) — Script Capabilities sandboxing</a></li>
+<li id="r35"><a href="https://devforum.roblox.com/t/scans-for-backdoor-before-uploding-a-model/4639346">DevForum — Scan before upload request</a></li>
+<li id="r36"><a href="https://www.trendmicro.com/vinfo/tr/security/news/cybercrime-and-digital-threats/slopsquatting-when-ai-agents-hallucinate-malicious-packages">Trend Micro — Slopsquatting</a></li>
+<li id="r37"><a href="https://www.techtarget.com/it-strategy/feature/Slopsquatting-explained-When-AI-code-turns-malicious">TechTarget — Slopsquatting explained</a></li>
+<li id="r38"><a href="https://www.csoonline.com/article/4167465/supply-chain-attacks-take-aim-at-your-ai-coding-agents.html">CSO Online — Supply chain attacks take aim at AI coding agents (2026-05)</a></li>
+<li id="r39"><a href="https://legiscan.com/TX/text/SB2420/id/3237346">Texas SB 2420 — Bill text</a></li>
+<li id="r40"><a href="https://www.pillsburylaw.com/en/news-and-insights/app-store-accountability-act-texas.html">Pillsbury — App Store Accountability Act overview</a></li>
+<li id="r41"><a href="https://developer.apple.com/news/?id=2ezb6jhj">Apple Developer — Next steps for apps distributed in Texas</a></li>
+<li id="r42"><a href="https://www.wiley.law/alert-Key-Developments-With-State-App-Store-Accountability-Acts-as-Texas-Act-Takes-Effect">Wiley — State App Store Accountability Acts as Texas Act takes effect</a></li>
+<li id="r43"><a href="https://securityboulevard.com/2026/12/app-store-age-laws-what-changes-on-january-1-2027/">Security Boulevard — App Store age laws: Jan 1, 2027 (2026-12)</a></li>
+<li id="r44"><a href="https://www.troutmanprivacy.com/2025/10/analyzing-californias-digital-age-assurance-act/">Troutman — Analyzing California's Digital Age Assurance Act</a>; <a href="https://legiscan.com/CA/text/AB1043/id/3269704">CA AB1043 bill text</a></li>
+<li id="r45"><a href="https://www.congress.gov/bill/119th-congress/house-bill/3149/all-info">Congress.gov — H.R.3149</a>; <a href="https://www.congress.gov/bill/119th-congress/senate-bill/1586">S.1586</a></li>
+<li id="r46"><a href="https://developer.apple.com/news/?id=f5zj08ey">Apple Developer — Age requirements for apps in Brazil, Australia, Singapore, Utah, Louisiana</a></li>
+<li id="r47"><a href="https://developer.apple.com/videos/play/wwdc2025/299/">Apple WWDC25 — Deliver age-appropriate experiences (Declared Age Range)</a></li>
+<li id="r48"><a href="https://developer.android.com/google/play/age-signals/use-age-signals-api">Android Developers — Use Play Age Signals API (beta)</a></li>
+<li id="r49"><a href="https://xident.io/blog/device-level-age-verification-apple-google-os-apis/">Xident — Device-level age verification: Apple and Google OS APIs</a></li>
+<li id="r50"><a href="https://jonathanwestmoreland.com/wp-content/uploads/2026/06/os_age_signal_technical_analysis.pdf">OS Age-Signal Architecture: Technical &amp; Privacy Risk Analysis (2026-06)</a></li>
+<li id="r51"><a href="https://xident.io/blog/reusable-age-verification-credentials-verify-once-prove-everywhere/">Xident — Reusable age verification credentials</a>; <a href="https://avpassociation.com/interoperable-age-assurance/">AVPA — Interoperable age assurance</a></li>
+<li id="r52"><a href="https://www.biometricupdate.com/202601/persona-incode-veratad-join-k-ids-openage-initiative-for-reusable-age-checks">Biometric Update — Persona, Incode, Veratad join OpenAge</a>; <a href="https://guptadeepak.com/top-10-age-verification-solutions/">Age verification solutions 2026 compared</a>; <a href="https://startwithidentity.com/vendors/identity-verification/yoti/">Yoti review 2026</a></li>
+<li id="r53"><a href="https://about.roblox.com/newsroom/2026/04/roblox-studio-going-agentic">Roblox — Roblox Studio is going agentic (2026-04)</a></li>
+<li id="r54"><a href="https://create.roblox.com/docs/videos/assistant-mcp-server-and-more-roblox-staff-q-a">Roblox Creator Docs — Assistant, MCP server Q&amp;A</a></li>
+<li id="r55"><a href="https://greenlitbooks.com/field-notes/should-you-still-use-roblox-studio-mcp">Should you still use Roblox's open-source Studio MCP server?</a>; <a href="https://www.3daistudio.com/3d-generator-ai-comparison-alternatives-guide/roblox-mcp">Roblox MCP: built-in server and 3D assets</a></li>
+<li id="r56"><a href="https://www.sentinelone.com/vulnerability-database/cve-2026-10200/">SentinelOne — CVE-2026-10200 (Assimp glTF)</a></li>
+<li id="r57"><a href="https://zerodayinitiative.com/advisories/ZDI-23-032">ZDI-23-032 — 3D Builder glTF RCE</a></li>
 </ol>
 
-<footer>首轮报告 v1 · 2026-12-17 · 证据标注：事实 / 待核 / 推测。厂商数据仅代表趋势方向。本报告不构成法律意见。</footer>
+<footer>v2 · 2026-12-17 · 证据标注：事实 / 待核 / 假设 / 推测。厂商数据仅代表趋势方向。本报告不构成法律意见，也不包含任何非公开信息。</footer>
 </main>
 </body>
 </html>
